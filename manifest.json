@@ -1,0 +1,19 @@
+
+{
+  "name": "StudyBuddy India",
+  "short_name": "StudyBuddy",
+  "description": "Your Hindi-English offline study planner",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f5ff",
+  "theme_color": "#263b80",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

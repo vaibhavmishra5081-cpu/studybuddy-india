@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Daily Planner</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eef2ff;
+  padding: 20px;
+}
+
+.container {
+  max-width: 420px;
+  margin: 40px auto;
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+}
+
+h1 {
+  text-align: center;
+  color: #263b80;
+}
+
+input {
+  width: 65%;
+  padding: 12px;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+}
+
+button {
+  padding: 12px;
+  background: #405bd5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+
+li {
+  padding: 12px;
+  margin-top: 10px;
+  background: #f0f3ff;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.done {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.delete {
+  background: #d94343;
+  margin-left: 8px;
+}
+</style>
+  <link rel="manifest" href="./manifest.json">
+</head>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("StudyBuddy offline ready"))
+      .catch(error => console.log("Error:", error));
+  });
+}
+</script>
+<body>
+<div class="container">
+  <h1>My Daily Planner</h1>
+  <p>My Tasks</p>
+
+  <input id="taskInput" placeholder="Enter your task">
+  <button onclick="addTask()">Add</button>
+
+  <ul id="taskList"></ul>
+</div>
+
+<script>
+let tasks = JSON.parse(
+  localStorage.getItem("tasks") || "[]"
+);
+
+function saveTasks() {
+  localStorage.setItem(
+    "tasks", JSON.stringify(tasks)
+  );
+}
+
+function renderTasks() {
+  let list = document.getElementById("taskList");
+  list.innerHTML = "";
+
+  tasks.forEach((task, index) => {
+    let li = document.createElement("li");
+    let span = document.createElement("span");
+
+    span.textContent = task.name;
+    if (task.done) span.className = "done";
+
+    span.onclick = () => {
+      tasks[index].done = !tasks[index].done;
+      saveTasks();
+      renderTasks();
+    };
+
+    let del = document.createElement("button");
+    del.textContent = "Delete";
+    del.className = "delete";
+
+    del.onclick = () => {
+      tasks.splice(index, 1);
+      saveTasks();
+      renderTasks();
+    };
+
+    li.append(span, del);
+    list.appendChild(li);
+  });
+}
+
+function addTask() {
+  let input = document.getElementById("taskInput");
+  let name = input.value.trim();
+
+  if (!name) {
+    alert("Please enter a task!");
+    return;
+  }
+
+  tasks.push({name: name, done: false});
+  saveTasks();
+  renderTasks();
+  input.value = "";
+}
+
+renderTasks();
+</script>
+</body>
+</html>
